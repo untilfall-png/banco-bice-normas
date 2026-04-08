@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Normas y Procedimientos | Banco BICE</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #003087;
+      --blue-mid:    #0045B5;
+      --blue-hover:  #EEF3FB;
+      --blue-pale:   #F0F5FF;
+      --gray-900:    #111827;
+      --gray-700:    #374151;
+      --gray-500:    #6B7280;
+      --gray-300:    #D1D5DB;
+      --gray-200:    #E5E7EB;
+      --gray-100:    #F3F4F6;
+      --gray-50:     #F9FAFB;
+      --white:       #FFFFFF;
+      --danger:      #B91C1C;
+      --sidebar-w:   240px;
+      --topbar-h:    56px;
+      --font:        -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --radius:      8px;
+      --shadow-sm:   0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md:   0 4px 12px rgba(0,0,0,.08);
+    }
+
+    html, body { height: 100%; font-family: var(--font); background: var(--gray-50); color: var(--gray-900); font-size: 14px; }
+
+    /* ── Topbar ─────────────────────────────────────────────────────── */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h);
+      background: var(--blue); display: flex; align-items: center;
+      padding: 0 24px; z-index: 100; gap: 20px;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-mark {
+      width: 32px; height: 32px; background: var(--white);
+      border-radius: 6px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-mark svg { width: 20px; height: 20px; }
+    .logo-name { color: var(--white); font-size: 15px; font-weight: 700; letter-spacing: .2px; }
+    .logo-divider { width: 1px; height: 20px; background: rgba(255,255,255,.25); }
+    .logo-dept { color: rgba(255,255,255,.7); font-size: 12.5px; letter-spacing: .2px; }
+
+    .topbar-spacer { flex: 1; }
+
+    .topbar-user { display: flex; align-items: center; gap: 10px; }
+    .user-chip {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.12); border-radius: 20px;
+      padding: 5px 12px 5px 6px; cursor: pointer;
+    }
+    .user-av {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: rgba(255,255,255,.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: var(--white);
+    }
+    .user-name { color: rgba(255,255,255,.9); font-size: 12.5px; font-weight: 500; }
+
+    /* ── Sidebar ────────────────────────────────────────────────────── */
+    .sidebar {
+      position: fixed; top: var(--topbar-h); left: 0; bottom: 0;
+      width: var(--sidebar-w); background: var(--white);
+      border-right: 1px solid var(--gray-200);
+      display: flex; flex-direction: column; z-index: 90;
+      overflow-y: auto;
+    }
+
+    .nav-group { padding: 16px 0 8px; }
+    .nav-label {
+      font-size: 10.5px; font-weight: 600; color: var(--gray-500);
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 0 16px 6px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 16px; cursor: pointer; color: var(--gray-700);
+      font-size: 13.5px; text-decoration: none; transition: background .1s;
+      border-left: 2px solid transparent;
+    }
+    .nav-item:hover { background: var(--gray-100); color: var(--gray-900); }
+    .nav-item.active {
+      background: var(--blue-hover); color: var(--blue);
+      border-left-color: var(--blue); font-weight: 600;
+    }
+    .nav-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; opacity: .75; }
+    .nav-item.active .nav-icon { opacity: 1; }
+    .nav-count {
+      margin-left: auto; font-size: 11px; font-weight: 600;
+      background: var(--blue-pale); color: var(--blue);
+      padding: 1px 7px; border-radius: 10px;
+    }
+
+    .sidebar-divider { height: 1px; background: var(--gray-200); margin: 4px 0; }
+
+    .sidebar-bottom {
+      margin-top: auto; padding: 12px 16px;
+      border-top: 1px solid var(--gray-200);
+    }
+    .doc-summary {
+      background: var(--gray-50); border: 1px solid var(--gray-200);
+      border-radius: var(--radius); padding: 10px 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .doc-summary-icon { font-size: 20px; }
+    .doc-summary-text { font-size: 12px; color: var(--gray-500); line-height: 1.4; }
+    .doc-summary-num { font-size: 16px; font-weight: 700; color: var(--blue); display: block; }
+
+    /* ── Main ───────────────────────────────────────────────────────── */
+    .main {
+      margin-left: var(--sidebar-w); margin-top: var(--topbar-h);
+      height: calc(100vh - var(--topbar-h));
+      display: flex; flex-direction: column;
+    }
+
+    /* ── Page Header ────────────────────────────────────────────────── */
+    .page-header {
+      background: var(--white); border-bottom: 1px solid var(--gray-200);
+      padding: 0 24px; height: 56px;
+      display: flex; align-items: center; gap: 16px; flex-shrink: 0;
+    }
+    .ph-icon {
+      width: 36px; height: 36px; background: var(--blue-pale);
+      border-radius: var(--radius); display: flex; align-items: center;
+      justify-content: center; font-size: 18px; flex-shrink: 0;
+    }
+    .ph-title { font-size: 15px; font-weight: 600; color: var(--gray-900); }
+    .ph-sub { font-size: 11.5px; color: var(--gray-500); margin-top: 1px; }
+    .ph-actions { margin-left: auto; display: flex; gap: 8px; }
+    .btn-sm {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 6px; font-size: 12.5px;
+      cursor: pointer; font-family: var(--font); transition: all .15s;
+      font-weight: 500; border: 1px solid var(--gray-200);
+      background: var(--white); color: var(--gray-700);
+    }
+    .btn-sm:hover { background: var(--gray-100); border-color: var(--gray-300); }
+    .btn-sm.primary {
+      background: var(--blue); color: var(--white); border-color: var(--blue);
+    }
+    .btn-sm.primary:hover { background: var(--blue-mid); }
+
+    /* ── Layout ─────────────────────────────────────────────────────── */
+    .layout { flex: 1; display: flex; overflow: hidden; }
+
+    /* ── Docs Panel ─────────────────────────────────────────────────── */
+    .docs-panel {
+      width: 210px; flex-shrink: 0; background: var(--white);
+      border-right: 1px solid var(--gray-200);
+      display: flex; flex-direction: column;
+    }
+    .dp-header {
+      padding: 12px 14px; border-bottom: 1px solid var(--gray-200);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .dp-title { font-size: 11px; font-weight: 600; color: var(--gray-500); letter-spacing: .8px; text-transform: uppercase; }
+    .dp-body { flex: 1; overflow-y: auto; padding: 6px; }
+
+    .doc-card {
+      padding: 8px 10px; border-radius: 6px; margin-bottom: 2px;
+      display: flex; align-items: flex-start; gap: 8px;
+      transition: background .1s; cursor: default;
+    }
+    .doc-card:hover { background: var(--gray-50); }
+    .doc-card-icon { font-size: 17px; flex-shrink: 0; margin-top: 1px; }
+    .doc-card-name { font-size: 12px; color: var(--gray-900); font-weight: 500; line-height: 1.35; word-break: break-word; }
+    .doc-card-meta { font-size: 10.5px; color: var(--gray-500); margin-top: 2px; }
+    .doc-card-meta.warn { color: #D97706; }
+
+    .dp-upload {
+      padding: 10px 12px; border-top: 1px solid var(--gray-200);
+    }
+    .upload-zone {
+      border: 1.5px dashed var(--gray-300); border-radius: var(--radius);
+      padding: 10px; text-align: center; cursor: pointer;
+      transition: all .15s; background: var(--gray-50);
+    }
+    .upload-zone:hover { border-color: var(--blue); background: var(--blue-pale); }
+    .upload-zone input { display: none; }
+    .upload-zone p { font-size: 11.5px; color: var(--gray-500); line-height: 1.4; }
+    .upload-zone span { font-size: 20px; display: block; margin-bottom: 4px; }
+    .upload-progress {
+      display: none; font-size: 11.5px; color: var(--blue); text-align: center; padding: 6px 0;
+    }
+
+    .no-docs { padding: 16px 12px; text-align: center; color: var(--gray-500); font-size: 12px; }
+
+    /* ── Chat ───────────────────────────────────────────────────────── */
+    .chat-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+    .messages {
+      flex: 1; overflow-y: auto; padding: 20px 24px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    /* Welcome */
+    .welcome {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: var(--radius); padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .welcome-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .welcome-avatar {
+      width: 40px; height: 40px; background: var(--blue);
+      border-radius: 10px; display: flex; align-items: center;
+      justify-content: center; font-size: 20px; flex-shrink: 0;
+    }
+    .welcome h2 { font-size: 15px; font-weight: 600; color: var(--gray-900); }
+    .welcome p { font-size: 13px; color: var(--gray-500); line-height: 1.6; margin-bottom: 12px; }
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 5px 12px; border-radius: 20px; font-size: 12px;
+      border: 1px solid var(--gray-200); cursor: pointer; color: var(--gray-700);
+      background: var(--white); transition: all .15s;
+    }
+    .chip:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-pale); }
+
+    /* Messages */
+    .msg-row { display: flex; gap: 10px; }
+    .msg-row.user { flex-direction: row-reverse; }
+    .msg-row.assistant { max-width: 78%; }
+    .msg-row.user { max-width: 72%; margin-left: auto; }
+
+    .msg-av {
+      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; margin-top: 2px;
+    }
+    .msg-av.bot { background: var(--blue); font-size: 16px; }
+    .msg-av.usr { background: var(--gray-200); color: var(--gray-700); font-size: 12px; font-weight: 700; }
+
+    .msg-bubble {
+      padding: 10px 14px; border-radius: 10px; font-size: 13.5px;
+      line-height: 1.65; box-shadow: var(--shadow-sm);
+    }
+    .msg-row.user .msg-bubble {
+      background: var(--blue); color: var(--white);
+      border-bottom-right-radius: 3px;
+    }
+    .msg-row.assistant .msg-bubble {
+      background: var(--white); color: var(--gray-900);
+      border: 1px solid var(--gray-200); border-bottom-left-radius: 3px;
+    }
+    .msg-time { font-size: 10.5px; color: var(--gray-500); margin-top: 4px; }
+    .msg-row.user .msg-time { text-align: right; }
+
+    /* Markdown */
+    .msg-bubble strong { font-weight: 600; }
+    .msg-bubble em { font-style: italic; }
+    .msg-bubble code { background: rgba(0,0,0,.06); padding: 1px 5px; border-radius: 4px; font-family: monospace; font-size: 12.5px; }
+    .msg-row.user .msg-bubble code { background: rgba(255,255,255,.2); }
+    .msg-bubble p { margin: 4px 0; }
+    .msg-bubble p:first-child { margin-top: 0; }
+    .msg-bubble p:last-child { margin-bottom: 0; }
+    .msg-bubble ul, .msg-bubble ol { padding-left: 18px; margin: 6px 0; display: flex; flex-direction: column; gap: 2px; }
+
+    /* Typing */
+    .typing-row { display: flex; gap: 10px; }
+    .typing-bub {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 10px; border-bottom-left-radius: 3px;
+      padding: 12px 16px; box-shadow: var(--shadow-sm);
+      display: flex; gap: 5px; align-items: center;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gray-300); animation: pulse 1.2s infinite; }
+    .dot:nth-child(2) { animation-delay: .2s; }
+    .dot:nth-child(3) { animation-delay: .4s; }
+    @keyframes pulse { 0%,80%,100%{transform:scale(1);opacity:.4} 40%{transform:scale(1.3);opacity:1} }
+
+    /* Error row */
+    .err-row { max-width: 78%; }
+    .err-bub {
+      display: flex; align-items: flex-start; gap: 8px;
+      background: #FEF2F2; border: 1px solid #FECACA;
+      border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--danger);
+    }
+
+    /* ── Input Bar ──────────────────────────────────────────────────── */
+    .input-bar {
+      background: var(--white); border-top: 1px solid var(--gray-200);
+      padding: 12px 20px; flex-shrink: 0;
+    }
+    .input-wrap {
+      display: flex; align-items: flex-end; gap: 8px;
+      background: var(--gray-50); border: 1.5px solid var(--gray-200);
+      border-radius: 10px; padding: 8px 8px 8px 14px;
+      transition: border-color .2s;
+    }
+    .input-wrap:focus-within { border-color: var(--blue-mid); background: var(--white); }
+    #query {
+      flex: 1; border: none; background: transparent; font-family: var(--font);
+      font-size: 13.5px; color: var(--gray-900); resize: none; outline: none;
+      max-height: 110px; min-height: 20px; line-height: 1.5; padding: 2px 0;
+    }
+    #query::placeholder { color: var(--gray-500); }
+    .send-btn {
+      width: 36px; height: 36px; border-radius: 8px; border: none;
+      background: var(--blue); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; transition: background .15s;
+      font-size: 16px;
+    }
+    .send-btn:hover { background: var(--blue-mid); }
+    .send-btn:disabled { background: var(--gray-300); cursor: not-allowed; }
+    .input-hint { font-size: 11px; color: var(--gray-500); margin-top: 6px; }
+    .input-hint kbd { background: var(--white); border: 1px solid var(--gray-200); border-radius: 3px; padding: 0 4px; font-family: monospace; font-size: 10px; }
+
+    /* ── Modal ──────────────────────────────────────────────────────── */
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 200; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(3px); }
+    .overlay.hidden { display: none; }
+    .modal { background: var(--white); border-radius: 12px; padding: 28px 32px; width: 420px; max-width: 95vw; box-shadow: var(--shadow-md); }
+    .modal-head { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .modal-icon { width: 44px; height: 44px; background: var(--blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .modal-head h2 { font-size: 16px; font-weight: 600; }
+    .modal-head p { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; }
+    .field { width: 100%; padding: 9px 12px; border: 1.5px solid var(--gray-200); border-radius: 7px; font-size: 13.5px; font-family: var(--font); outline: none; transition: border-color .2s; }
+    .field:focus { border-color: var(--blue-mid); }
+    .field-hint { font-size: 11px; color: var(--gray-500); margin-top: 5px; }
+    .field-hint a { color: var(--blue); }
+    .btn-primary { width: 100%; padding: 10px; background: var(--blue); color: var(--white); border: none; border-radius: 7px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: var(--font); margin-top: 16px; transition: background .15s; }
+    .btn-primary:hover { background: var(--blue-mid); }
+    .modal-err { background: #FEF2F2; border: 1px solid #FECACA; color: var(--danger); font-size: 12.5px; padding: 9px 12px; border-radius: 6px; margin-bottom: 12px; display: none; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <a class="logo" href="#">
+    <div class="logo-mark">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="8" width="16" height="10" rx="1.5" fill="#003087"/>
+        <path d="M5 8V6a5 5 0 0110 0v2" stroke="#003087" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="8.5" y="11" width="3" height="4" rx="1" fill="white"/>
+      </svg>
+    </div>
+    <span class="logo-name">Banco BICE</span>
+  </a>
+  <div class="logo-divider"></div>
+  <span class="logo-dept">Normas y Procedimientos</span>
+  <div class="topbar-spacer"></div>
+  <div class="topbar-user">
+    <div class="user-chip" id="btn-change-key" title="Cambiar API Key">
+      <div class="user-av">U</div>
+      <span class="user-name">Usuario</span>
+    </div>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="nav-group">
+    <div class="nav-label">Portal</div>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">🏠</span>Inicio
+    </a>
+    <a href="#" class="nav-item active">
+      <span class="nav-icon">📋</span>Normas y Procedimientos
+      <span class="nav-count" id="side-count">{{ num_docs }}</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">📜</span>Cartas Circulares
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">🏛️</span>Políticas Internas
+    </a>
+  </div>
+  <div class="sidebar-divider"></div>
+  <div class="nav-group">
+    <div class="nav-label">Recursos</div>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">📊</span>Formularios
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">📰</span>Boletines
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">❓</span>Ayuda
+    </a>
+  </div>
+  <div class="sidebar-bottom">
+    <div class="doc-summary">
+      <span class="doc-summary-icon">📄</span>
+      <div class="doc-summary-text">
+        <span class="doc-summary-num" id="side-num">{{ num_docs }}</span>
+        documento{{ 's' if num_docs != 1 else '' }} cargado{{ 's' if num_docs != 1 else '' }}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="ph-icon">📋</div>
+    <div>
+      <div class="ph-title">Asistente de Normas y Procedimientos</div>
+      <div class="ph-sub">Banco BICE · Consulta asistida por IA</div>
+    </div>
+    <div class="ph-actions">
+      <button class="btn-sm" onclick="clearChat()">Limpiar chat</button>
+      <button class="btn-sm" onclick="reloadDocs()">↺ Recargar docs</button>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <!-- Docs Panel -->
+    <div class="docs-panel">
+      <div class="dp-header">
+        <span class="dp-title">Documentos</span>
+      </div>
+      <div class="dp-body" id="docs-list">
+        {% if docs %}
+          {% for doc in docs %}
+          <div class="doc-card">
+            <span class="doc-card-icon">
+              {%- if doc.nombre.lower().endswith('.pdf') %}📕
+              {%- elif doc.nombre.lower().endswith(('.docx','.doc')) %}📘
+              {%- elif doc.nombre.lower().endswith(('.xlsx','.xls')) %}📗
+              {%- else %}📄{%- endif %}
+            </span>
+            <div>
+              <div class="doc-card-name">{{ doc.nombre }}</div>
+              <div class="doc-card-meta {{ '' if doc.ok else 'warn' }}">
+                {%- if doc.ok %}{{ (doc.size/1024)|round(1) }} KB{%- else %}⚠ sin texto{%- endif %}
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="no-docs">Sin documentos.<br>Sube archivos abajo.</div>
+        {% endif %}
+      </div>
+      <div class="dp-upload">
+        <div class="upload-zone" onclick="document.getElementById('file-input').click()">
+          <input type="file" id="file-input" multiple accept=".pdf,.docx,.doc,.xlsx,.xls,.txt,.csv,.md" onchange="uploadFiles(this.files)"/>
+          <span>⬆</span>
+          <p>Subir documentos<br><small>PDF, DOCX, XLSX, TXT</small></p>
+        </div>
+        <div class="upload-progress" id="upload-progress">Subiendo...</div>
+      </div>
+    </div>
+
+    <!-- Chat -->
+    <div class="chat-area">
+      <div class="messages" id="messages">
+        <div class="welcome">
+          <div class="welcome-head">
+            <div class="welcome-avatar">🏦</div>
+            <div>
+              <h2>Asistente Banco BICE</h2>
+              <div style="font-size:12px;color:var(--gray-500);margin-top:2px">Normas y Procedimientos</div>
+            </div>
+          </div>
+          <p>Puedo responder tus consultas sobre normativas, procedimientos y políticas internas basándome en los documentos institucionales disponibles.</p>
+          <div class="quick-chips">
+            <span class="chip" onclick="quickQ(this)">¿Qué documentos están disponibles?</span>
+            <span class="chip" onclick="quickQ(this)">Resume el contenido principal</span>
+            <span class="chip" onclick="quickQ(this)">¿Cuáles son los procedimientos clave?</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <div class="input-wrap">
+          <textarea id="query" rows="1" placeholder="Escribe tu consulta..." onkeydown="onKey(event)" oninput="resize(this)"></textarea>
+          <button class="send-btn" id="send-btn" onclick="send()" title="Enviar">➤</button>
+        </div>
+        <div class="input-hint">
+          <kbd>Enter</kbd> enviar &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> nueva línea
+          &nbsp;·&nbsp; {{ num_docs }} documento{{ 's' if num_docs != 1 else '' }} disponible{{ 's' if num_docs != 1 else '' }}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL: API Key -->
+<div class="overlay {% if api_key_configured %}hidden{% endif %}" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-icon">🔑</div>
+      <div>
+        <h2>Acceso al Asistente</h2>
+        <p>Banco BICE · Normas y Procedimientos</p>
+      </div>
+    </div>
+    <div class="modal-err" id="modal-err"></div>
+    <div>
+      <label for="key-input">Anthropic API Key</label>
+      <input type="password" id="key-input" class="field" placeholder="sk-ant-api03-..." onkeydown="if(event.key==='Enter')saveKey()"/>
+      <p class="field-hint">Obtén tu clave en <a href="https://console.anthropic.com/settings/api-keys" target="_blank">console.anthropic.com</a></p>
+    </div>
+    <button class="btn-primary" onclick="saveKey()">Ingresar</button>
+  </div>
+</div>
+
+<script>
+  // ── State ────────────────────────────────────────────────────────────
+  let apiKey = '{{ "server" if api_key_configured else "" }}' || sessionStorage.getItem('bice_key') || '';
+  let history = [];
+  let busy = false;
+
+  document.getElementById('btn-change-key').addEventListener('click', () => showModal());
+
+  function showModal(err='') {
+    document.getElementById('modal').classList.remove('hidden');
+    const e = document.getElementById('modal-err');
+    e.style.display = err ? 'block' : 'none';
+    e.textContent = err;
+    setTimeout(() => document.getElementById('key-input').focus(), 80);
+  }
+
+  function saveKey() {
+    const v = document.getElementById('key-input').value.trim();
+    if (!v || !v.startsWith('sk-')) { showModal('Ingresa una API Key válida (comienza con sk-)'); return; }
+    apiKey = v;
+    sessionStorage.setItem('bice_key', v);
+    document.getElementById('modal').classList.add('hidden');
+    document.getElementById('key-input').value = '';
+    document.getElementById('query').focus();
+  }
+
+  // ── Utils ────────────────────────────────────────────────────────────
+  const $msgs = () => document.getElementById('messages');
+  const scroll = () => { const m = $msgs(); m.scrollTop = m.scrollHeight; };
+  const time = () => new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+
+  function resize(el) {
+    el.style.height='auto';
+    el.style.height=Math.min(el.scrollHeight,110)+'px';
+  }
+
+  function onKey(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();} }
+
+  function quickQ(el) { document.getElementById('query').value=el.textContent; send(); }
+
+  function clearChat() {
+    history=[];
+    $msgs().innerHTML=`<div class="welcome">
+      <div class="welcome-head"><div class="welcome-avatar">🏦</div><div><h2>Asistente Banco BICE</h2><div style="font-size:12px;color:var(--gray-500);margin-top:2px">Chat reiniciado</div></div></div>
+      <p>¿En qué puedo ayudarte?</p>
+      <div class="quick-chips">
+        <span class="chip" onclick="quickQ(this)">¿Qué documentos están disponibles?</span>
+        <span class="chip" onclick="quickQ(this)">Resume el contenido principal</span>
+      </div></div>`;
+  }
+
+  // ── Docs ─────────────────────────────────────────────────────────────
+  function renderDocList(detalles) {
+    const list = document.getElementById('docs-list');
+    if(!detalles.length) { list.innerHTML='<div class="no-docs">Sin documentos.<br>Sube archivos abajo.</div>'; return; }
+    const icons = {pdf:'📕',docx:'📘',doc:'📘',xlsx:'📗',xls:'📗'};
+    list.innerHTML = detalles.map(d => {
+      const ext = d.nombre.split('.').pop().toLowerCase();
+      const icon = icons[ext]||'📄';
+      const meta = d.ok ? `${(d.size/1024).toFixed(1)} KB` : '⚠ sin texto';
+      return `<div class="doc-card">
+        <span class="doc-card-icon">${icon}</span>
+        <div><div class="doc-card-name">${d.nombre}</div>
+        <div class="doc-card-meta ${d.ok?'':'warn'}">${meta}</div></div></div>`;
+    }).join('');
+  }
+
+  function updateCounts(n) {
+    document.getElementById('side-count').textContent = n;
+    document.getElementById('side-num').textContent = n;
+  }
+
+  async function reloadDocs() {
+    const btn = document.querySelector('.btn-sm[onclick="reloadDocs()"]');
+    if(btn){btn.textContent='Recargando...';btn.disabled=true;}
+    try {
+      const r = await fetch('/api/reload',{method:'POST'});
+      const d = await r.json();
+      updateCounts(d.docs);
+      renderDocList(d.detalles||[]);
+      addNote(`✓ ${d.docs} documento(s) recargado(s)`);
+    } catch(e){ addNote('⚠ Error al recargar'); }
+    finally { if(btn){btn.textContent='↺ Recargar docs';btn.disabled=false;} }
+  }
+
+  async function uploadFiles(files) {
+    const prog = document.getElementById('upload-progress');
+    prog.style.display='block';
+    for(const file of files) {
+      prog.textContent=`Subiendo ${file.name}...`;
+      const fd = new FormData(); fd.append('file', file);
+      try {
+        const r = await fetch('/api/upload',{method:'POST',body:fd});
+        const d = await r.json();
+        if(d.error){ addNote(`⚠ ${d.error}`); continue; }
+        updateCounts(d.docs);
+        renderDocList(d.detalles||[]);
+        addNote(`✓ ${d.nombre} subido correctamente`);
+      } catch(e){ addNote(`⚠ Error subiendo ${file.name}`); }
+    }
+    prog.style.display='none';
+    document.getElementById('file-input').value='';
+  }
+
+  // ── Chat ─────────────────────────────────────────────────────────────
+  function addNote(txt) {
+    const n = document.createElement('div');
+    n.style.cssText='text-align:center;font-size:11.5px;color:var(--gray-500);padding:4px 0;';
+    n.textContent=txt; $msgs().appendChild(n); scroll();
+  }
+
+  function addUser(txt) {
+    const row = document.createElement('div');
+    row.className='msg-row user';
+    row.innerHTML=`<div class="msg-av usr">U</div>
+      <div><div class="msg-bubble">${txt.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')}</div>
+      <div class="msg-time">${time()}</div></div>`;
+    $msgs().appendChild(row); scroll();
+  }
+
+  function addTyping() {
+    const row = document.createElement('div');
+    row.className='typing-row'; row.id='typing';
+    row.innerHTML=`<div class="msg-av bot">🏦</div>
+      <div class="typing-bub"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+    $msgs().appendChild(row); scroll(); return row;
+  }
+
+  function removeTyping() { const t=document.getElementById('typing'); if(t)t.remove(); }
+
+  function createBubble() {
+    removeTyping();
+    const row = document.createElement('div');
+    row.className='msg-row assistant';
+    row.innerHTML=`<div class="msg-av bot">🏦</div>
+      <div><div class="msg-bubble" id="stream-bub"></div>
+      <div class="msg-time">${time()}</div></div>`;
+    $msgs().appendChild(row); scroll();
+    return document.getElementById('stream-bub');
+  }
+
+  function md(text) {
+    return text
+      .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g,'<em>$1</em>')
+      .replace(/`([^`]+)`/g,'<code>$1</code>')
+      .replace(/^#{1,3} (.+)$/gm,'<strong>$1</strong>')
+      .replace(/^[-*] (.+)$/gm,'<li>$1</li>')
+      .replace(/(<li>.*<\/li>\n?)+/g,m=>`<ul>${m}</ul>`)
+      .replace(/\n\n+/g,'</p><p>')
+      .replace(/\n/g,' ').trim();
+  }
+
+  async function send() {
+    if(busy) return;
+    const input = document.getElementById('query');
+    const text = input.value.trim();
+    if(!text) return;
+    if(!apiKey || apiKey==='server') {
+      const key = apiKey==='server'?'server':apiKey;
+      if(key!=='server' && !key){ showModal(); return; }
+    }
+    busy=true;
+    input.value=''; input.style.height='auto';
+    document.getElementById('send-btn').disabled=true;
+    addUser(text);
+    addTyping();
+    let raw='', bubble=null, first=true;
+    try {
+      const hist = history.map(m=>({role:m.role,content:m.content}));
+      const res = await fetch('/api/chat',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({api_key: apiKey==='server'?'':apiKey, mensaje:text, historial:hist})
+      });
+      const reader=res.body.getReader(), dec=new TextDecoder();
+      let buf='';
+      while(true){
+        const {done,value}=await reader.read(); if(done)break;
+        buf+=dec.decode(value,{stream:true});
+        const lines=buf.split('\n'); buf=lines.pop();
+        for(const line of lines){
+          if(!line.startsWith('data: '))continue;
+          let d; try{d=JSON.parse(line.slice(6));}catch{continue;}
+          if(d.error){
+            removeTyping();
+            const err=document.createElement('div'); err.className='err-row';
+            err.innerHTML=`<div class="err-bub">⚠ ${d.error}</div>`;
+            $msgs().appendChild(err); scroll();
+            if(d.error.includes('inválida'))showModal(d.error);
+            break;
+          }
+          if(d.done)break;
+          if(d.text){
+            if(first){bubble=createBubble();first=false;}
+            raw+=d.text; bubble.textContent=raw; scroll();
+          }
+        }
+      }
+      if(bubble&&raw){
+        bubble.innerHTML=`<p>${md(raw)}</p>`;
+        bubble.removeAttribute('id');
+        history.push({role:'user',content:text});
+        history.push({role:'assistant',content:raw});
+        if(history.length>20)history=history.slice(-20);
+      }
+    } catch(e){
+      removeTyping();
+      const err=document.createElement('div'); err.className='err-row';
+      err.innerHTML=`<div class="err-bub">⚠ Error de conexión: ${e.message}</div>`;
+      $msgs().appendChild(err); scroll();
+    } finally {
+      busy=false;
+      document.getElementById('send-btn').disabled=false;
+      input.focus();
+    }
+  }
+</script>
+</body>
+</html>

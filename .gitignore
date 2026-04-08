@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+.venv/
+*.egg-info/
+
+# Secrets
+.env
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local dev only
+start.bat
+setup.bat
+start_web.bat
+
+# Documentos locales (no subir al repo)
+Agente 1/
+documents/*.pdf
+documents/*.docx
+documents/*.doc
+documents/*.xlsx
+documents/*.xls
+documents/*.csv
+documents/*.txt
+!documents/.gitkeep

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: banco-bice-normas
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn web_chatbot:app --workers 2 --bind 0.0.0.0:$PORT --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: ANTHROPIC_API_KEY
+        sync: false        # se configura manualmente en el dashboard de Render
+      - key: DOCS_DIR
+        value: /opt/render/project/src/documents
+    disk:
+      name: documentos
+      mountPath: /opt/render/project/src/documents
+      sizeGB: 1
